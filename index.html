@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hatchery | New hire onboarding that runs itself</title>
+<meta name="description" content="Hatchery automates onboarding so every new hire has their accounts, plan and people ready on day one, and is productive by day three.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#051C2C;--navy2:#0B2A40;--blue:#2251FF;--cyan:#00A9F4;--ink:#051C2C;--mut:#5A6B78;--line:#D9DEE3;--bg:#F5F6F7;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0;line-height:1.12}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+section{padding:112px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--blue);color:#fff;font:600 15.5px Inter;padding:16px 26px;border-radius:2px;transition:background .2s}
+.btn:hover{background:#1A3FD1}
+.btn svg{width:16px;height:16px}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn.out{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.kicker{display:flex;align-items:center;gap:12px;font:600 12.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.center .kicker{justify-content:center}
+h2{font-size:50px}
+.lead{font-size:19px;color:var(--mut);max-width:660px;margin:22px 0 0}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.fud{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;font:500 14px Inter;color:var(--mut)}
+.fud span{display:inline-flex;align-items:center;gap:8px}
+.fud span::before{content:"";width:6px;height:6px;background:var(--cyan)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cta-row{margin-top:48px}
+.exhibit{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px;display:flex;justify-content:space-between}
+.exhibit span{color:var(--blue)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font:600 24px 'Source Serif 4';letter-spacing:-.01em}
+.logo i{width:26px;height:26px;display:block;background:linear-gradient(135deg,var(--blue),var(--cyan));clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
+.links{display:flex;gap:36px;font:500 15px Inter;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:24px;font:500 15px Inter}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-200px;top:-200px;width:760px;height:760px;background:radial-gradient(circle,rgba(34,81,255,.28),transparent 62%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.hero .w{display:grid;grid-template-columns:1.08fr 1fr;gap:72px;align-items:center;position:relative}
+.proof1{display:flex;align-items:center;gap:14px;font:500 14px Inter;color:#AFC0CC;margin-bottom:30px}
+.av{display:flex}.av b{width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);margin-left:-9px;display:block}
+.av b:first-child{margin-left:0}
+.stars{color:var(--cyan);letter-spacing:2px;font-size:13px}
+.hero h1{font-size:64px;line-height:1.05}
+.hero h1 em{font-style:italic;color:#7FD4FF}
+.hero .sub{font-size:19px;color:#C3D0DA;margin:26px 0 30px;max-width:540px}
+.vps{list-style:none;padding:0;margin:0 0 38px;display:grid;gap:12px}
+.vps li{display:flex;gap:14px;align-items:baseline;font:500 16.5px Inter;color:#E6EDF2}
+.vps li::before{content:"";flex:none;width:14px;height:2px;background:var(--cyan);transform:translateY(-4px)}
+.hero .fud{color:#9FB2C0}
+
+.plan{background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden;position:relative}
+.plan .hd{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.plan .hd i{width:46px;height:46px;border-radius:50%;flex:none;display:block}
+.plan .hd b{display:block;font:600 16px Inter}
+.plan .hd small{color:var(--mut);font-size:13px}
+.plan .hd .tag{margin-left:auto;font:600 12px Inter;color:var(--blue);background:#EAF0FF;padding:5px 10px;border-radius:2px}
+.prog{padding:16px 24px 6px}
+.prog .t{display:flex;justify-content:space-between;font:600 12.5px Inter;color:var(--mut);margin-bottom:8px}
+.prog .bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.tasks{padding:10px 24px 22px}
+.day{font:600 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.tk{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EEF1F3;font-size:14.5px}
+.tk:last-child{border-bottom:0}
+.tk .c{width:18px;height:18px;border-radius:50%;flex:none;border:1.5px solid #B8C2CA}
+.tk.done .c{border:0;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.tk.done span{color:var(--mut)}
+.tk em{margin-left:auto;font-style:normal;font:500 12px Inter;color:var(--mut)}
+.kpi{position:absolute;right:-28px;bottom:-104px;background:var(--navy2);border:1px solid rgba(255,255,255,.14);color:#fff;padding:18px 22px;border-radius:4px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);min-width:220px}
+.kpi small{display:block;font:600 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:#8FB1C7}
+.kpi b{display:block;font:400 38px/1.1 'Source Serif 4';margin-top:6px}
+.kpi span{font-size:13px;color:#7FD4FF}
+.mock{position:relative;margin-bottom:84px}
+
+/* logos */
+.logos{padding:44px 0;border-bottom:1px solid var(--line)}
+.logos .w{display:flex;align-items:center;gap:56px}
+.logos p{flex:none;margin:0;font:600 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);max-width:180px;line-height:1.5}
+.lrow{flex:1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px 40px;font:600 21px Inter;color:#9AA6B0;letter-spacing:-.02em}
+.lrow span:nth-child(2){font-family:'Source Serif 4';font-weight:400;font-size:23px}
+.lrow span:nth-child(4){letter-spacing:.18em;font-size:16px;font-weight:700}
+.lrow span:nth-child(5){font-family:'Source Serif 4';font-style:italic;font-weight:400}
+
+/* pain */
+.pain .top{display:grid;grid-template-columns:1fr 1.05fr;gap:88px;align-items:start}
+.pain p{color:var(--mut);font-size:18px}
+.pull{border-left:3px solid var(--blue);padding:4px 0 4px 24px;margin:34px 0 0;font:400 25px/1.35 'Source Serif 4';color:var(--ink)}
+.pull small{display:block;font:500 13px Inter;color:var(--mut);margin-top:12px}
+.chart{background:var(--bg);padding:34px;border-top:3px solid var(--navy)}
+.chart h3{font-size:24px;margin-bottom:6px}
+.chart .s{font-size:14px;color:var(--mut);margin:0 0 26px}
+.hb{display:grid;grid-template-columns:170px 1fr 46px;align-items:center;gap:14px;margin-bottom:16px;font-size:14.5px}
+.hb .tr{height:26px;background:#E3E7EB;position:relative}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;background:#9AA9B6}
+.hb.k .tr i{background:var(--blue)}
+.hb b{text-align:right;font-weight:600}
+.src{font-size:12px;color:var(--mut);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:72px}
+.trio div{padding:30px 30px 0 0}
+.trio div+div{padding-left:30px;border-left:1px solid var(--line)}
+.trio b{display:block;font:400 54px/1 'Source Serif 4';color:var(--navy)}
+.trio span{display:block;margin-top:12px;color:var(--mut);font-size:15px;max-width:280px}
+
+/* testimonials */
+.voices{background:var(--bg)}
+.vgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:60px}
+.q{background:#fff;padding:40px;border-top:3px solid var(--navy);display:flex;flex-direction:column}
+.q.big{background:var(--navy);color:#fff;border-top-color:var(--cyan)}
+.q blockquote{margin:0 0 30px;font:400 24px/1.4 'Source Serif 4';flex:1}
+.q.big blockquote{font-size:32px;line-height:1.3}
+.q .res{font:600 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.q.big .res{color:#7FD4FF}
+.qs{display:grid;gap:28px}
+.who{display:flex;align-items:center;gap:14px;font-size:14.5px;line-height:1.4}
+.who i{width:48px;height:48px;border-radius:50%;flex:none;display:block}
+.who b{display:block;font-weight:600}
+.who span{color:var(--mut)}
+.q.big .who span{color:#9FB2C0}
+
+/* value props */
+.vp{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;margin-top:110px}
+.vp:first-of-type{margin-top:72px}
+.vp.flip .vis{order:2}
+.vp .num{font:400 15px 'Source Serif 4';font-style:italic;color:var(--blue);margin-bottom:12px;display:block}
+.vp h3{font-size:42px;margin-bottom:20px}
+.vp p{color:var(--mut);font-size:18px;margin:0 0 26px}
+.ticks{list-style:none;padding:0;margin:0 0 34px;border-top:1px solid var(--line)}
+.ticks li{padding:12px 0;border-bottom:1px solid var(--line);font:500 15.5px Inter;display:flex;gap:12px;align-items:center}
+.ticks li::before{content:"";width:6px;height:6px;background:var(--blue);flex:none}
+.vis{background:var(--bg);padding:34px;border-top:3px solid var(--navy)}
+.int{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ic{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:14.5px;border:1px solid var(--line)}
+.ic .lg{width:30px;height:30px;border-radius:4px;display:grid;place-items:center;font:700 12px Inter;color:#fff;flex:none}
+.ic b{display:block;font-weight:600}
+.ic small{display:block;color:#1E8E5A;font-size:12.5px;font-weight:600}
+.ready{margin-top:14px;background:var(--navy);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}
+.ready b{font:400 22px 'Source Serif 4'}
+.wk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wk .col{background:#fff;border:1px solid var(--line);padding:16px}
+.wk .col h4{margin:0 0 10px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.wk .it{font-size:13.5px;padding:8px 0;border-top:1px solid #EEF1F3;line-height:1.4}
+.wk .it small{display:block;color:var(--mut);font-size:12px}
+.line svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:22px;font-size:13px;color:var(--mut);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:18px;height:3px;display:block}
+
+/* stats */
+.stats{background:var(--navy);color:#fff;padding:88px 0;position:relative}
+.stats::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats .w>div{padding:0 28px;border-left:1px solid rgba(255,255,255,.16)}
+.stats .w>div:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font:400 62px/1 'Source Serif 4'}
+.stats span{display:block;margin-top:14px;color:#AFC0CC;font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;text-align:left;border-top:1px solid var(--ink)}
+.step{padding:34px 34px 0 0}
+.step+.step{padding-left:34px;border-left:1px solid var(--line)}
+.step .n{font:400 52px/1 'Source Serif 4';color:var(--blue);margin-bottom:20px}
+.step h3{font-size:26px;margin-bottom:10px}
+.step p{margin:0;color:var(--mut);font-size:16px}
+.step .t{display:inline-block;margin-top:18px;font:600 12.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+
+/* diff */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;text-align:left;border-top:1px solid var(--line)}
+.d{padding:34px 32px 34px 0;border-bottom:1px solid var(--line)}
+.d:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.d svg{width:26px;height:26px;stroke:var(--blue);margin-bottom:18px}
+.d h3{font-size:22px;margin-bottom:10px}
+.d p{margin:0;color:var(--mut);font-size:15.5px}
+
+/* pricing */
+.pricing{background:var(--bg)}
+.pbox{display:grid;grid-template-columns:1.1fr 1fr;max-width:1020px;margin:60px auto 0;text-align:left;background:#fff;border-top:3px solid var(--navy)}
+.pbox .l{padding:46px}
+.pbox .r{padding:46px;background:var(--navy);color:#C3D0DA}
+.price{font:400 68px/1 'Source Serif 4';margin:14px 0 8px}
+.price small{font:500 17px Inter;color:var(--mut)}
+.pbox ul{list-style:none;padding:0;margin:28px 0 34px;border-top:1px solid var(--line)}
+.pbox li{padding:11px 0;border-bottom:1px solid var(--line);font:500 15.5px Inter;display:flex;gap:12px;align-items:center}
+.pbox li::before{content:"";width:6px;height:6px;background:var(--blue);flex:none}
+.pbox .r .kicker{color:#7FD4FF;justify-content:flex-start}
+.pbox .r h3{font-size:34px;color:#fff;margin-bottom:16px}
+.pbox .r p{margin:0}
+.pbox .r .note{margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+
+/* faq */
+.faq{max-width:860px;margin:56px auto 0;text-align:left;border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line);padding:26px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;font:400 23px 'Source Serif 4'}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;margin-top:8px;background:linear-gradient(var(--blue),var(--blue)) center/14px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2px 14px no-repeat;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--mut);font-size:16.5px;max-width:720px}
+
+/* final */
+.final{background:var(--navy);color:#fff;padding:120px 0;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:-200px;bottom:-300px;width:800px;height:800px;background:radial-gradient(circle,rgba(0,169,244,.18),transparent 62%)}
+.final .w{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:end}
+.final h2{font-size:58px;color:#fff}
+.final h2 em{font-style:italic;color:#7FD4FF}
+.final p{font-size:19px;color:#C3D0DA;margin:0 0 30px}
+.final .fud{color:#9FB2C0}
+footer{background:#03131F;color:#8FA2B0;padding:44px 0;font-size:14.5px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer .fl{display:flex;gap:30px}
+
+@media (max-width:900px){
+ .w{padding:0 22px}
+ section{padding:76px 0}
+ .links,.navr .si{display:none}
+ nav .w{height:64px}.logo{font-size:21px}
+ .hero{padding:52px 0 96px}
+ .hero .w,.pain .top,.vp,.vgrid,.final .w{grid-template-columns:1fr;gap:48px}
+ .hero h1{font-size:42px}
+ .hero .sub{font-size:17px}
+ h2{font-size:34px}
+ .lead{font-size:17px}
+ .ctas .btn{width:100%}
+ .kpi{right:-6px;bottom:-80px;min-width:190px;padding:14px 18px}.kpi b{font-size:30px}
+ .mock{margin-bottom:80px}
+ .plan .hd .tag{display:none}
+ .logos .w{flex-direction:column;gap:20px;text-align:center}.logos p{max-width:none}
+ .lrow{justify-content:center;gap:12px 28px;font-size:17px}
+ .chart{padding:22px}
+ .hb{grid-template-columns:110px 1fr 40px;font-size:13px;gap:10px}
+ .trio,.steps,.diff{grid-template-columns:1fr}
+ .trio div,.trio div+div{padding:26px 0 26px;border-left:0;border-bottom:1px solid var(--line)}
+ .trio b{font-size:44px}
+ .q{padding:28px}.q blockquote{font-size:21px}.q.big blockquote{font-size:25px}
+ .vp{margin-top:76px}
+ .vp .vis,.vp.flip .vis{order:-1}
+ .vp h3{font-size:31px}
+ .vis{padding:20px}
+ .int{grid-template-columns:1fr}
+ .wk{grid-template-columns:1fr}
+ .stats .w{grid-template-columns:1fr 1fr;gap:40px 0}
+ .stats .w>div,.stats .w>div:first-child{padding:0 16px;border-left:1px solid rgba(255,255,255,.16)}
+ .stats b{font-size:44px}
+ .step,.step+.step{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .d,.d:not(:nth-child(3n+1)){padding:28px 0;border-left:0}
+ .pbox{grid-template-columns:1fr}
+ .pbox .l,.pbox .r{padding:30px 24px}
+ .price{font-size:56px}
+ summary{font-size:20px}
+ .final{padding:80px 0}
+ .final h2{font-size:38px}
+ footer .w{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+ <a class="logo" href="#"><i></i>Hatchery</a>
+ <div class="links"><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <div class="navr"><a class="si" href="#">Sign in</a><a class="btn sm" href="#pricing">Book a demo</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="w">
+ <div>
+  <div class="proof1"><span class="av"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%237FD4FF%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%232251FF%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E8B996%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E8B996%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%233A2A1C%22/%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23C9D6FF%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%231A1210%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23051C2C%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%236B4226%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%236B4226%22/%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%2300A9F4%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F3D2B3%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F3D2B3%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%23B07A45%22/%3E%3Cpath%20d%3D%22M30%2038c0-13%208-20%2020-20s20%207%2020%2020c-4-7-10-10-20-10s-16%203-20%2010z%22%20fill%3D%22%23B07A45%22/%3E%3C/svg%3E') center/cover"></b></span><span class="stars">★★★★★</span>4.8 on G2 · Trusted by 850+ HR teams</div>
+  <h1>Every new hire productive by <em>day 3,</em> not month 3.</h1>
+  <p class="sub">Most new starters spend their first week waiting for laptops, logins and answers. Hatchery sets up their accounts, plan and people before they arrive, so their first day feels like day thirty.</p>
+  <ul class="vps">
+   <li>Accounts and equipment ready before day one</li>
+   <li>A personal 30-day plan built for every role</li>
+   <li>Live visibility into how every new hire is ramping</li>
+  </ul>
+  <div class="ctas"><a class="btn" href="#pricing">Book a 30-minute demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#product">Take the product tour</a></div>
+  <div class="fud"><span>Live in 14 days</span><span>Connects to your HRIS</span><span>SOC 2 Type II</span></div>
+ </div>
+ <div class="mock">
+  <div class="plan">
+   <div class="hd"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23EAF0FF%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%232251FF%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%235C3A21%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%235C3A21%22/%3E%3Cg%20fill%3D%22%231A1210%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2230%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2223%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2226%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2240%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E') center/cover"></i><div><b>Amara Okafor</b><small>Product Designer · starts Monday</small></div><span class="tag">On track</span></div>
+   <div class="prog"><div class="t"><span>Onboarding progress</span><span>78%</span></div><div class="bar"><i></i></div></div>
+   <div class="tasks">
+    <div class="day">Before day one</div>
+    <div class="tk done"><span class="c"></span><span>Laptop shipped and set up</span><em>Fri</em></div>
+    <div class="tk done"><span class="c"></span><span>Google, Slack, Figma and Notion accounts created</span><em>Fri</em></div>
+    <div class="tk done"><span class="c"></span><span>Buddy assigned: Leo from Design</span><em>Fri</em></div>
+    <div class="day">Day one</div>
+    <div class="tk done"><span class="c"></span><span>Welcome call with the founders</span><em>9:30</em></div>
+    <div class="tk"><span class="c"></span><span>Walkthrough of the design system</span><em>14:00</em></div>
+    <div class="tk"><span class="c"></span><span>First task: audit the onboarding flow</span><em>Day 2</em></div>
+   </div>
+  </div>
+  <div class="kpi"><small>Time to productivity</small><b>3.2 days</b><span>↓ from 24 days before Hatchery</span></div>
+ </div>
+</div></header>
+
+<!-- LOGOS -->
+<div class="logos"><div class="w">
+ <p>Trusted by 850+ fast-growing companies</p>
+ <div class="lrow"><span>Meridian</span><span>Ashford &amp; Lane</span><span>Vantage</span><span>KESTREL</span><span>Northbeam</span><span>Polaris</span></div>
+</div></div>
+
+<!-- PAIN -->
+<section class="pain"><div class="w top">
+ <div>
+  <div class="kicker">The problem</div>
+  <h2>You hired brilliant people. Then made them wait a month to do anything.</h2>
+  <p style="margin-top:24px">The offer is signed and they're excited. Then day one arrives and there's no laptop, half the logins don't work and nobody's sure who should be showing them around. They spend the week chasing IT, reading outdated docs and sitting in meetings they don't understand.</p>
+  <p>Every week a new hire isn't productive costs you their salary with nothing to show for it. Worse, it's when they quietly decide whether they made the right choice.</p>
+  <div class="pull">"I spent my first three days asking people for access. By Thursday I was wondering if I'd made a mistake."<small>New hire, Series B software company</small></div>
+ </div>
+ <div class="chart">
+  <div class="exhibit"><span>Exhibit 1</span>The first week</div>
+  <h3>Where a new hire's first week actually goes</h3>
+  <p class="s">Share of working hours in week one, without structured onboarding</p>
+  <div class="hb"><span>Waiting for access</span><div class="tr"><i style="width:76%"></i></div><b>38%</b></div>
+  <div class="hb"><span>Chasing information</span><div class="tr"><i style="width:48%"></i></div><b>24%</b></div>
+  <div class="hb"><span>Unclear meetings</span><div class="tr"><i style="width:44%"></i></div><b>22%</b></div>
+  <div class="hb k"><span><b style="text-align:left">Real, useful work</b></span><div class="tr"><i style="width:32%"></i></div><b>16%</b></div>
+  <div class="src">Source: Hatchery survey of 1,200 new hires across 140 companies, 2026</div>
+ </div>
+</div>
+<div class="w"><div class="trio">
+ <div><b>1 in 5</b><span>new hires leave within their first 90 days</span></div>
+ <div><b>24 days</b><span>average time before a new hire does meaningful work</span></div>
+ <div><b>$14,900</b><span>average cost of a new hire who leaves in the first quarter</span></div>
+</div></div></section>
+
+<!-- TESTIMONIALS -->
+<section class="voices"><div class="w">
+ <div class="kicker">Client results</div>
+ <h2 style="max-width:760px">HR leaders who stopped losing people in their first 90 days</h2>
+ <div class="vgrid">
+  <div class="q big"><div class="res">First-year retention up from 71% to 93%</div><blockquote>"Before Hatchery, onboarding was a spreadsheet and a lot of goodwill. Now every new starter has the same great first week, whether they join our London office or work remotely from Lisbon."</blockquote><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%237FD4FF%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%23C9A36B%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%230B2A40%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F3D2B3%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F3D2B3%22/%3E%3C/svg%3E') center/cover"></i><div><b>Helena Brandt</b><span>Chief People Officer, Meridian</span></div></div></div>
+  <div class="qs">
+   <div class="q"><div class="res">14 hours saved per hire</div><blockquote>"Our IT team used to lose a whole day setting up each new account. Now it happens automatically the moment the contract is signed."</blockquote><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23EAF0FF%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23051C2C%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%238D5A3B%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%238D5A3B%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%231A1210%22/%3E%3C/svg%3E') center/cover"></i><div><b>Marcus Bell</b><span>Head of IT, Vantage</span></div></div></div>
+   <div class="q"><div class="res">Shipping code on day 2</div><blockquote>"Our engineers now push their first change on their second day. That used to take three weeks."</blockquote><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23EAF0FF%22/%3E%3Cpath%20d%3D%22M26%2060c-4-28%208-44%2024-44s28%2016%2024%2044c-3%2012-10%2022-24%2022s-21-10-24-22z%22%20fill%3D%22%231A1210%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%232251FF%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23C68B5E%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23C68B5E%22/%3E%3C/svg%3E') center/cover"></i><div><b>Nadia Rahman</b><span>VP Engineering, Northbeam</span></div></div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- VALUE PROPS -->
+<section id="product"><div class="w">
+ <div class="center"><div class="kicker">The solution</div><h2>Onboarding that runs itself, from offer to day 30</h2><p class="lead">Hatchery connects your HR, IT and team tools, so everything a new hire needs happens automatically and on time.</p></div>
+
+ <div class="vp">
+  <div class="vis">
+   <div class="exhibit"><span>Exhibit 2</span>Ready before day one</div>
+   <div class="int">
+    <div class="ic"><span class="lg" style="background:#4285F4">G</span><div><b>Google Workspace</b><small>✓ Account created</small></div></div>
+    <div class="ic"><span class="lg" style="background:#4A154B">S</span><div><b>Slack</b><small>✓ Added to 6 channels</small></div></div>
+    <div class="ic"><span class="lg" style="background:#1F2328">GH</span><div><b>GitHub</b><small>✓ Team access granted</small></div></div>
+    <div class="ic"><span class="lg" style="background:#007DC1">O</span><div><b>Okta</b><small>✓ SSO enabled</small></div></div>
+    <div class="ic"><span class="lg" style="background:#000">N</span><div><b>Notion</b><small>✓ Handbook shared</small></div></div>
+    <div class="ic"><span class="lg" style="background:#5A6B78">💻</span><div><b>MacBook Pro</b><small>✓ Delivered Friday</small></div></div>
+   </div>
+   <div class="ready"><span>Ready for day one</span><b>6 of 6 complete</b></div>
+  </div>
+  <div>
+   <span class="num">01</span>
+   <h3>Everything ready before they walk in.</h3>
+   <p>The moment a contract is signed, Hatchery creates every account, orders the laptop, assigns a buddy and books the first week's meetings. Your new hire logs in on day one and everything just works.</p>
+   <ul class="ticks"><li>Accounts created across 60+ tools</li><li>Equipment ordered and tracked</li><li>First week booked automatically</li></ul>
+   <a class="btn" href="#pricing">See it in a demo</a>
+  </div>
+ </div>
+
+ <div class="vp flip">
+  <div class="vis">
+   <div class="exhibit"><span>Exhibit 3</span>A plan for every role</div>
+   <div class="wk">
+    <div class="col"><h4>Week 1</h4><div class="it">Meet the team<small>6 intros booked</small></div><div class="it">Product deep dive<small>With the PM</small></div><div class="it">First small win<small>Pre-scoped task</small></div></div>
+    <div class="col"><h4>Weeks 2–3</h4><div class="it">Own a real project<small>Paired with buddy</small></div><div class="it">Shadow customer calls<small>3 sessions</small></div><div class="it">Check-in with manager<small>Auto-scheduled</small></div></div>
+    <div class="col"><h4>Day 30</h4><div class="it">Ship independently<small>First solo release</small></div><div class="it">30-day review<small>Feedback both ways</small></div><div class="it">Onboarding survey<small>Sent automatically</small></div></div>
+   </div>
+  </div>
+  <div>
+   <span class="num">02</span>
+   <h3>A clear 30-day plan for every hire.</h3>
+   <p>No more "just shadow someone for a week." Hatchery builds a role-specific plan with real tasks, the right introductions and check-ins at the right moments, so new hires always know what to do next and who to ask.</p>
+   <ul class="ticks"><li>Templates for 40+ roles</li><li>First real task on day two</li><li>Manager check-ins on autopilot</li></ul>
+   <a class="btn" href="#pricing">See it in a demo</a>
+  </div>
+ </div>
+
+ <div class="vp">
+  <div class="vis line">
+   <div class="exhibit"><span>Exhibit 4</span>Time to productivity</div>
+   <svg viewBox="0 0 520 250" fill="none">
+    <g stroke="#D9DEE3" stroke-width="1"><line x1="40" y1="20" x2="510" y2="20"/><line x1="40" y1="75" x2="510" y2="75"/><line x1="40" y1="130" x2="510" y2="130"/><line x1="40" y1="185" x2="510" y2="185"/><line x1="40" y1="220" x2="510" y2="220" stroke="#051C2C"/></g>
+    <g font-family="Inter" font-size="11" fill="#5A6B78"><text x="0" y="24">30d</text><text x="0" y="79">20d</text><text x="0" y="134">10d</text><text x="6" y="224">0</text>
+    <text x="40" y="242">Jan</text><text x="132" y="242">Mar</text><text x="226" y="242">May</text><text x="320" y="242">Jul</text><text x="414" y="242">Sep</text><text x="486" y="242">Nov</text></g>
+    <path d="M45 52 L140 58 L235 48 L330 55 L425 50 L505 54" stroke="#9AA9B6" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M45 88 L140 120 L235 158 L330 182 L425 196 L505 202" stroke="#2251FF" stroke-width="3"/>
+    <circle cx="505" cy="202" r="6" fill="#2251FF"/>
+    <g font-family="Inter" font-size="12" font-weight="600"><text x="300" y="40" fill="#5A6B78">Industry average · 24 days</text><text x="300" y="176" fill="#2251FF">With Hatchery · 3.2 days</text></g>
+   </svg>
+   <div class="legend"><span><i style="background:#2251FF"></i>Hatchery customers</span><span><i style="background:#9AA9B6"></i>Industry average</span></div>
+  </div>
+  <div>
+   <span class="num">03</span>
+   <h3>See exactly how every new hire is ramping.</h3>
+   <p>One dashboard shows who's on track, who's stuck and where your process slows people down. Spot a struggling hire in week one, not at their three-month review.</p>
+   <ul class="ticks"><li>Live progress for every new hire</li><li>Early warning when someone falls behind</li><li>Board-ready retention reporting</li></ul>
+   <a class="btn" href="#pricing">See it in a demo</a>
+  </div>
+ </div>
+</div></section>
+
+<!-- STATS -->
+<div class="stats"><div class="w">
+ <div><b>3.2 days</b><span>average time to productivity</span></div>
+ <div><b>93%</b><span>first-year retention across customers</span></div>
+ <div><b>14 hrs</b><span>of HR and IT time saved per hire</span></div>
+ <div><b>4.8/5</b><span>average new hire onboarding rating</span></div>
+</div></div>
+
+<!-- HOW -->
+<section id="how"><div class="w">
+ <div class="kicker">How it works</div>
+ <h2 style="max-width:720px">Live across your company in 14 days</h2>
+ <div class="steps">
+  <div class="step"><div class="n">01</div><h3>Connect your systems</h3><p>Link your HRIS, identity provider and team tools. Our implementation team handles the setup with you.</p><span class="t">Week 1</span></div>
+  <div class="step"><div class="n">02</div><h3>Shape your playbooks</h3><p>Start from proven templates for each role and adapt them to how your teams actually work.</p><span class="t">Week 2</span></div>
+  <div class="step"><div class="n">03</div><h3>Welcome your next hire</h3><p>From the next signed contract onwards, everything runs automatically. You just watch them ramp.</p><span class="t">Day 14 onwards</span></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Book a 30-minute demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<!-- DIFF -->
+<section style="padding-top:0"><div class="w">
+ <div class="kicker">Why Hatchery</div>
+ <h2 style="max-width:760px">Built for companies that hire fast and can't afford a bad start</h2>
+ <div class="diff">
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Fully automated</h3><p>Accounts, equipment and meetings happen without anyone in HR or IT lifting a finger.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><h3>Remote and global ready</h3><p>Ship equipment to 120+ countries and adapt every plan to local time zones and holidays.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><h3>Measured, not guessed</h3><p>Track time to productivity and retention by team, role and manager, all in one place.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg><h3>Human by design</h3><p>Buddies, intros and check-ins are built into every plan, so nobody spends their first week alone.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><h3>60+ integrations</h3><p>Works with BambooHR, Rippling, Workday, Okta, Google, Microsoft, Slack and more.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h3>Enterprise security</h3><p>SOC 2 Type II, ISO 27001 and GDPR compliant, with SSO and role-based permissions.</p></div>
+ </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing center" id="pricing"><div class="w">
+ <div class="kicker">Pricing</div>
+ <h2>Less than the cost of one lost hire</h2>
+ <p class="lead">One simple price per employee. Implementation, templates and support are all included.</p>
+ <div class="pbox">
+  <div class="l">
+   <b style="font:600 16px Inter">Growth</b>
+   <div class="price">$8<small> / employee / month</small></div>
+   <span style="color:var(--mut)">For companies with 50 to 1,000 employees. Billed annually.</span>
+   <ul><li>Automated accounts and equipment</li><li>Role-based 30-day plans</li><li>Ramp-up and retention dashboards</li><li>60+ integrations</li><li>Dedicated implementation manager</li></ul>
+   <a class="btn" href="#">Book a 30-minute demo</a>
+   <div class="fud"><span>Live in 14 days</span><span>No setup fees</span></div>
+  </div>
+  <div class="r">
+   <div class="kicker">Our guarantee</div>
+   <h3>Productive in week one, or your first year is free.</h3>
+   <p>If your next five new hires aren't doing real work within their first five days, we'll refund your entire first year. We're that confident in the process.</p>
+   <p class="note"><b style="color:#fff">Over 1,000 employees?</b> Enterprise plans add custom workflows, data residency and a named success team. <a href="#" style="color:#7FD4FF;font-weight:600">Speak to sales →</a></p>
+  </div>
+ </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="w">
+ <div class="center"><div class="kicker">FAQ</div><h2>Questions HR leaders ask us</h2></div>
+ <div class="faq">
+  <details open><summary>How long does implementation take?</summary><p>Most companies are fully live in 14 days. Your implementation manager connects your systems with you in week one and helps tailor your playbooks in week two.</p></details>
+  <details><summary>Does it work with our HR system?</summary><p>Hatchery integrates with BambooHR, Rippling, Workday, HiBob, Personio and most other major HRIS platforms. New hires sync automatically when a contract is signed.</p></details>
+  <details><summary>What about remote and international hires?</summary><p>We ship equipment to over 120 countries and adapt each plan to the new hire's time zone, local holidays and working hours.</p></details>
+  <details><summary>How is our employee data protected?</summary><p>Hatchery is SOC 2 Type II and ISO 27001 certified, fully GDPR compliant and encrypts all data at rest and in transit.</p></details>
+  <details><summary>How does the guarantee work?</summary><p>If your next five new hires after going live aren't doing meaningful work within five days, tell us and we'll refund your first year in full.</p></details>
+ </div>
+</div></section>
+
+<!-- FINAL -->
+<div class="final"><div class="w">
+ <h2>Give your next hire the first week they <em>deserve.</em></h2>
+ <div>
+  <p>See how 850+ companies get new hires productive by day three. A 30-minute demo is all it takes.</p>
+  <a class="btn" href="#pricing">Book a 30-minute demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="fud"><span>Live in 14 days</span><span>First-year guarantee</span></div>
+ </div>
+</div></div>
+
+<footer><div class="w">
+ <a class="logo" href="#"><i></i>Hatchery</a>
+ <div class="fl"><a href="#product">Product</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Security</a><a href="#">Contact</a></div>
+ <span>© 2026 Hatchery</span>
+</div></footer>
+
+</body>
+</html>
